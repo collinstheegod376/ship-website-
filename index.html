@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIP — Meme Intelligence &amp; Source-Backed Solana Launch Agent</title>
+  <meta name="description" content="SHIP is an AI-powered research agent that browses the web 24/7, verifies on-chain token collisions on Solana, and delivers source-backed research reports via @shiplaunchpadbot." />
+  <link rel="icon" type="image/jpeg" href="./assets/ship-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ====================================================================
+         DESKTOP LEFT SIDEBAR (Jellykit App Shell)
+         ==================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand-lockup">
+          <span class="brand-logo-frame">
+            <img src="./assets/ship-logo.jpg" alt="SHIP green sailboat logo" />
+          </span>
+          <span class="brand-wordmark-text hide-when-collapsed">SHIP</span>
+        </a>
+        <button class="icon-btn" id="collapseSidebarBtn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M9 3v18"></path>
+            <path d="m16 15-3-3 3-3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <button class="sidebar-search" id="openSearchSidebar" type="button" aria-label="Search commands and documentation">
+          <span style="display:inline-flex;align-items:center;gap:8px;min-width:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hide-when-collapsed">Search SHIP</span>
+          </span>
+          <span class="hide-when-collapsed" style="display:inline-flex;gap:3px;">
+            <kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd>
+          </span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <a href="#overview" class="nav-item is-active" data-nav="overview">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="emerald">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">Overview</span>
+          </span>
+        </a>
+
+        <a href="#report-preview" class="nav-item" data-nav="report-preview">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="cyan">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <path d="M14 2v6h6"></path>
+                <path d="M16 13H8"></path>
+                <path d="M16 17H8"></path>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">SHIP's Report</span>
+          </span>
+          <span class="nav-count hide-when-collapsed">Live</span>
+        </a>
+
+        <div class="sidebar-group-label hide-when-collapsed">Intelligence</div>
+
+        <a href="#uses" class="nav-item" data-nav="uses">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="mint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 3v9l6 3"></path>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">What SHIP Does</span>
+          </span>
+          <span class="nav-count hide-when-collapsed">4</span>
+        </a>
+
+        <a href="#how-to-use" class="nav-item" data-nav="how-to-use">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="lime">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 6h13"></path>
+                <path d="M8 12h13"></path>
+                <path d="M8 18h13"></path>
+                <path d="M3 6h.01"></path>
+                <path d="M3 12h.01"></path>
+                <path d="M3 18h.01"></path>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">How to Use</span>
+          </span>
+          <span class="nav-count hide-when-collapsed">6</span>
+        </a>
+
+        <a href="#commands" class="nav-item" data-nav="commands">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="amber">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">Bot Commands</span>
+          </span>
+          <span class="nav-count hide-when-collapsed">5</span>
+        </a>
+
+        <a href="#claim" class="nav-item" data-nav="claim">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="emerald">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 12v10H4V12"></path>
+                <path d="M2 7h20v5H2z"></path>
+                <path d="M12 22V7"></path>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">Claim Portal</span>
+          </span>
+          <span class="nav-count hide-when-collapsed">Soon</span>
+        </a>
+
+        <a href="#terms" class="nav-item" data-nav="terms">
+          <span class="nav-item-left">
+            <span class="cat-badge" data-cat="coral">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+              </svg>
+            </span>
+            <span class="hide-when-collapsed">Terms &amp; Conditions</span>
+          </span>
+          <span class="nav-count hide-when-collapsed">7</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-primary press" style="width:100%;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"></path>
+            <path d="M22 2 11 13"></path>
+          </svg>
+          <span class="hide-when-collapsed">Launch Bot</span>
+        </a>
+        <button type="button" class="btn btn-secondary press open-claim-modal" style="width:100%;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span class="hide-when-collapsed">Claim Portal</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         MAIN SCROLLABLE VIEWPORT
+         ==================================================================== -->
+    <main class="main-pane" id="mainPane">
+      <!-- Second uploaded image (wordmark + sailboat) color-matched to logo green as background layer -->
+      <div class="bg-wordmark-layer" aria-hidden="true">
+        <div class="bg-wordmark-tile"></div>
+        <div class="bg-wordmark-hero-stamp"></div>
+      </div>
+
+      <!-- Desktop Sticky Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title">SHIP Meme Intelligence</span>
+          <span class="topbar-divider"></span>
+          <div class="topbar-hints">
+            <span class="topbar-hint"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd> search</span>
+            <span class="topbar-hint mono tabular">0.015 SOL / report</span>
+            <span class="topbar-hint mono tabular">Min 0.020 SOL</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-secondary press open-claim-modal" aria-label="Open Claim portal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12v10H4V12"></path>
+              <path d="M2 7h20v5H2z"></path>
+              <path d="M12 22V7"></path>
+            </svg>
+            Claim
+          </button>
+
+          <button type="button" class="icon-btn" id="themeToggleDesktop" aria-label="Toggle dark and light theme" title="Switch theme" style="border:var(--bw) solid var(--ink);background:var(--surface);">
+            <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="openMenuDesktop" aria-label="Open navigation and claim menu" title="Menu & Claim" style="border:var(--bw) solid var(--ink);background:var(--surface);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Header with Hamburger Menu Trigger -->
+      <header class="mobile-header">
+        <a href="#overview" class="brand-lockup">
+          <span class="brand-logo-frame" style="width:30px;height:30px;">
+            <img src="./assets/ship-logo.jpg" alt="SHIP logo" />
+          </span>
+          <span class="brand-wordmark-text" style="font-size:15px;">SHIP</span>
+        </a>
+
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="chip open-claim-modal" data-cat="emerald">Claim</button>
+          <button type="button" class="icon-btn" id="themeToggleMobile" aria-label="Toggle theme" style="border:var(--bw) solid var(--ink);background:var(--surface);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="openHamburgerBtn" aria-label="Open hamburger menu" style="border:var(--bw) solid var(--ink);background:var(--emerald);color:var(--on-cat);box-shadow:var(--sh-sm);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================================================================
+           CONTENT STACK
+           ================================================================== -->
+      <div class="content-wrap">
+        <!-- [0] HERO SECTION -->
+        <section id="overview" class="section-block" style="scroll-margin-top:80px;">
+          <div class="hero-grid">
+            <!-- Left Hero Column -->
+            <div class="anim-rise">
+              <div class="hero-meta-row">
+                <span class="hero-kicker">
+                  <span class="live-dot"></span>
+                  SHIP MEME INTELLIGENCE · SOLANA
+                </span>
+                <span class="chip tabular" data-cat="emerald">0.015 SOL / REPORT</span>
+              </div>
+
+              <h1 class="hero-title">
+                24/7 TREND INTEL.<br />
+                READY TO <span class="mark">SHIP.</span>
+              </h1>
+
+              <p class="hero-sub">
+                <strong>SHIP</strong> is an AI-powered research agent that browses the web 24/7, gathers live trends and historical context, and generates source-backed research reports to help developers prepare and launch tokens on-chain via <strong>@shiplaunchpadbot</strong>.
+              </p>
+
+              <div class="hero-actions">
+                <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary press">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                  Start @shiplaunchpadbot
+                </a>
+                <button type="button" class="btn btn-lg btn-secondary press open-claim-modal">
+                  Claim Portal
+                </button>
+                <a href="#how-to-use" class="btn btn-lg press">
+                  How to Use
+                </a>
+              </div>
+
+              <!-- Jellykit-inspired Diagonal Striped Action Zone adapted to SHIP Pricing & Launch -->
+              <div class="dropzone">
+                <div class="pricing-box-top">
+                  <div style="display:flex;align-items:flex-start;gap:16px;">
+                    <div class="dropzone-icon">
+                      <img src="./assets/ship-logo.jpg" alt="SHIP sailboat emblem" />
+                    </div>
+                    <div>
+                      <h2 class="pricing-box-title">0.015 SOL PER SOURCE-BACKED REPORT</h2>
+                      <p class="pricing-box-desc">
+                        Pay directly in <strong>SOL</strong> per report. Minimum wallet balance required: <strong class="tabular">0.020 SOL</strong>. Wallet actions stay private in DM chat.
+                      </p>
+                    </div>
+                  </div>
+                  <span class="chip chip-outline" style="flex-shrink:0;">SOL LIVE</span>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                  <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-dark press">
+                    Open Telegram Bot (/start)
+                  </a>
+                  <button type="button" class="btn press" data-copy="https://t.me/shiplaunchpadbot">
+                    Copy Bot Link
+                  </button>
+                </div>
+
+                <div class="pricing-box-footer">
+                  <span><span class="live-dot" style="margin-right:6px;"></span>ON-CHAIN CHECKS: DEXSCREENER · JUPITER · PUMPFUN · RAYDIUM</span>
+                  <span>DM-ONLY WALLET SECURITY</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Column: Brand Identity Banner + Live SHIP's Report Inspector -->
+            <div class="hero-right" id="report-preview">
+              <div class="card identity-banner">
+                <div class="identity-banner-left">
+                  <span class="brand-logo-frame" style="width:38px;height:38px;">
+                    <img src="./assets/ship-logo.jpg" alt="SHIP Logo" />
+                  </span>
+                  <img class="wordmark-inline" id="heroWordmarkImg" src="./assets/ship-wordmark-green.png" alt="SHIP wordmark" />
+                </div>
+                <a href="https://t.me/shiplaunchpadbot" target="_blank" rel="noopener noreferrer" class="chip press" data-cat="emerald">
+                  @shiplaunchpadbot ↗
+                </a>
+              </div>
+
+              <div class="card report-preview-card">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="mono" style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3);">
+                    SHIP'S REPORT OUTPUT STRUCTURE
+                  </span>
+                  <span class="chip chip-outline">Synthetic Sample</span>
+                </div>
+
+                <div class="report-tabs" role="tablist" aria-label="Sample report states">
+                  <button type="button" class="report-tab is-active" data-sample="ready" role="tab" aria-selected="true">
+                    Example A: Clear Ticker
+                  </button>
+                  <button type="button" class="report-tab" data-sample="collision" role="tab" aria-selected="false">
+                    Example B: On-Chain Collision
+                  </button>
+                </div>
+
+                <div class="report-header-row">
+                  <div>
+                    <span class="report-field-label">Name</span>
+                    <h3 class="report-name" id="sampleName">Vibe Sail Protocol</h3>
+                  </div>
+                  <span class="report-ticker" id="sampleTicker">$VSAIL</span>
+                </div>
+
+                <div class="report-field">
+                  <span class="report-field-label">Lore (Source-Grounded Narrative)</span>
+                  <p class="report-lore" id="sampleLore">
+                    Synthesized from a corroborated GitHub autonomous agent repository spike and Reddit developer thread discussing zero-ops overnight code shipping. Checked against SHIP's Confirmed Memory database for uniqueness.
+                  </p>
+                </div>
+
+                <div class="report-field">
+                  <span class="report-field-label">Links to Evidence (Original Source URLs)</span>
+                  <div class="evidence-links" id="sampleEvidence">
+                    <span class="evidence-chip">github.com/trending/agents</span>
+                    <span class="evidence-chip">reddit.com/r/LocalLLaMA</span>
+                    <span class="evidence-chip">culture-feed/dev-logs</span>
+                  </div>
+                </div>
+
+                <div class="report-meta-grid">
+                  <div class="report-mini-box">
+                    <span class="report-field-label">Other Name Suggestions</span>
+                    <div id="sampleSuggestions" class="mono" style="margin-top:4px;font-size:12px;font-weight:700;">
+                      NightHarbor ($NHBR) · DockAgent ($DOCK)
+                    </div>
+                  </div>
+                  <div class="report-mini-box">
+                    <span class="report-field-label">Launch Status &amp; Timestamp</span>
+                    <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
+                      <span class="status-pill is-ready" id="sampleStatus">Ready to launch.</span>
+                      <span class="mono tabular" id="sampleTimestamp" style="font-size:11px;color:var(--ink-3);">2026-12-03 20:18 UTC</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:6px;border-top:1.5px solid var(--line-soft);">
+                  <span class="mono" style="font-size:11px;color:var(--ink-3);">Prefills Name, Ticker, Lore &amp; Source URL</span>
+                  <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-primary press" id="sampleDeployBtn">
+                    DEPLOY TO PUMPFUN ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [1] BOT COMMANDS STRIP (Jellykit Quick Actions Grid) -->
+        <section id="commands" class="section-block">
+          <div class="sub-header-row">
+            <h2 class="sub-header-title">Supported Bot Commands</h2>
+            <span class="sub-header-rule"></span>
+            <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:12px;font-weight:800;white-space:nowrap;">
+              @shiplaunchpadbot ↗
+            </a>
+          </div>
+
+          <div class="commands-grid">
+            <button type="button" class="command-tile press" data-copy="/start">
+              <div class="command-tile-top">
+                <span class="command-code">/start</span>
+                <span class="chip" data-cat="emerald">Copy</span>
+              </div>
+              <p class="command-desc">Launch onboarding, create/connect wallet, or open dashboard</p>
+            </button>
+
+            <button type="button" class="command-tile press" data-copy="/wallet">
+              <div class="command-tile-top">
+                <span class="command-code">/wallet</span>
+                <span class="chip" data-cat="mint">Copy</span>
+              </div>
+              <p class="command-desc">View connected Solana address, SOL balance, and wallet actions</p>
+            </button>
+
+            <button type="button" class="command-tile press" data-copy="/settings">
+              <div class="command-tile-top">
+                <span class="command-code">/settings</span>
+                <span class="chip" data-cat="cyan">Copy</span>
+              </div>
+              <p class="command-desc">Open Settings Dashboard (export key, refresh balance, fund wallet, delete/reset account)</p>
+            </button>
+
+            <button type="button" class="command-tile press" data-copy="/buy">
+              <div class="command-tile-top">
+                <span class="command-code">/buy</span>
+                <span class="chip" data-cat="lime">Copy</span>
+              </div>
+              <p class="command-desc">Check wallet funding status and instructions</p>
+            </button>
+
+            <button type="button" class="command-tile press" data-copy="/importwallet">
+              <div class="command-tile-top">
+                <span class="command-code">/importwallet</span>
+                <span class="chip" data-cat="amber">Copy</span>
+              </div>
+              <p class="command-desc">Import an existing Solana private key</p>
+            </button>
+          </div>
+        </section>
+
+        <!-- [2] USES: WHAT SHIP DOES -->
+        <section id="uses" class="section-block">
+          <div class="section-header-split">
+            <div>
+              <div class="section-num-kicker">
+                <span class="chip" data-cat="emerald">01</span>
+                <span>Core Intelligence Pipeline</span>
+              </div>
+              <h2 class="section-heading">What SHIP Does</h2>
+              <p class="section-lead">
+                From live cultural discovery across GitHub, Reddit, and blogs to on-chain Solana collision checks and prefilled Pump.fun deployment.
+              </p>
+            </div>
+            <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary press">
+              Run a Report (0.015 SOL) →
+            </a>
+          </div>
+
+          <div class="uses-grid">
+            <article class="card press use-card" data-cat="emerald">
+              <div class="use-card-top">
+                <span class="use-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M2 12h20"></path>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </span>
+                <span class="use-step-num">01 / DISCOVERY</span>
+              </div>
+              <h3 class="use-title">24/7 Trend &amp; Signal Discovery</h3>
+              <p class="use-body">
+                Continuously scans GitHub open-source repositories, Reddit communities, and entertainment/culture blogs for emerging cultural moments and technical narratives. Filters out stale news and financial/presale spam, then corroborates signals across multiple independent sources.
+              </p>
+              <div class="use-tags">
+                <span class="tag-pill">GitHub Repos</span>
+                <span class="tag-pill">Reddit Communities</span>
+                <span class="tag-pill">Culture Blogs</span>
+                <span class="tag-pill">Spam Filter</span>
+              </div>
+            </article>
+
+            <article class="card press use-card" data-cat="mint">
+              <div class="use-card-top">
+                <span class="use-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                  </svg>
+                </span>
+                <span class="use-step-num">02 / SYNTHESIS</span>
+              </div>
+              <h3 class="use-title">Memetic Identity &amp; Lore Synthesis</h3>
+              <p class="use-body">
+                Converts raw corroborated trends into a complete memetic concept: Name, compressed <strong>$TICKER</strong> (1–9 characters, no generic "THE..." prefixes), and source-grounded Lore narrative. Checks SHIP's Confirmed Memory database to avoid repeating previously generated tickers or descriptions.
+              </p>
+              <div class="use-tags">
+                <span class="tag-pill">Name</span>
+                <span class="tag-pill">$TICKER (1–9 chars)</span>
+                <span class="tag-pill">Source Lore</span>
+                <span class="tag-pill">Confirmed Memory</span>
+              </div>
+            </article>
+
+            <article class="card press use-card" data-cat="cyan">
+              <div class="use-card-top">
+                <span class="use-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <path d="M12 3a9 9 0 1 0 9 9"></path>
+                  </svg>
+                </span>
+                <span class="use-step-num">03 / VERIFICATION</span>
+              </div>
+              <h3 class="use-title">On-Chain Collision &amp; Availability Verification</h3>
+              <p class="use-body">
+                Before delivering a report, SHIP queries DexScreener, Jupiter Token API, Pump.fun (v3), and Raydium (v3) to check whether the ticker or narrative description already exists on Solana, returning either <strong>"Ready to launch."</strong> or <strong>"Someone already used it. Pick a different name."</strong>
+              </p>
+              <div class="use-tags">
+                <span class="tag-pill">DexScreener</span>
+                <span class="tag-pill">Jupiter Token API</span>
+                <span class="tag-pill">Pump.fun v3</span>
+                <span class="tag-pill">Raydium v3</span>
+              </div>
+            </article>
+
+            <article class="card press use-card" data-cat="lime">
+              <div class="use-card-top">
+                <span class="use-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <path d="M14 2v6h6"></path>
+                    <path d="m9 15 2 2 4-4"></path>
+                  </svg>
+                </span>
+                <span class="use-step-num">04 / DELIVERY</span>
+              </div>
+              <h3 class="use-title">Source-Backed Report &amp; One-Click Pump.fun Prefill</h3>
+              <p class="use-body">
+                Delivers a structured <strong>SHIP's Report</strong> containing Name, $Ticker, Lore, Links to Evidence (original source URLs), Other Name Suggestions, Launch Status, and Timestamp — plus a <strong>"DEPLOY TO PUMPFUN"</strong> button prefilled with Name, Ticker, Lore, and source link.
+              </p>
+              <div class="use-tags">
+                <span class="tag-pill">Evidence URLs</span>
+                <span class="tag-pill">Alt Suggestions</span>
+                <span class="tag-pill">DEPLOY TO PUMPFUN</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- [3] HOW TO USE (Jellykit "Curated / Most Used" Sticky Split + Numbered Directory) -->
+        <section id="how-to-use" class="section-block">
+          <div class="howto-split">
+            <div class="howto-sticky">
+              <div class="section-num-kicker">
+                <span class="chip" data-cat="lime">02</span>
+                <span>Step-by-Step Guide</span>
+              </div>
+              <h2 class="section-heading">How to Use SHIP</h2>
+              <p class="section-lead" style="margin-top:0;">
+                Start in private DM chat, create or import a Solana wallet funded with at least <strong>0.020 SOL</strong>, and run source-backed reports for <strong>0.015 SOL</strong> each.
+              </p>
+
+              <div class="faucet-cli-box">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="mono" style="font-size:11px;font-weight:800;text-transform:uppercase;">Quick SOL Funding</span>
+                  <button type="button" class="chip press" data-cat="emerald" data-copy="/wallet">Copy /wallet</button>
+                </div>
+                <div style="font-size:12.5px;line-height:1.5;color:var(--ink-2);">
+                  Run <code>/wallet</code> in <strong>@shiplaunchpadbot</strong>, copy your Solana address, and deposit at least <strong>0.020 SOL</strong> from any Solana wallet or exchange.
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-primary press" style="font-size:12px;padding:7px 11px;">Open @shiplaunchpadbot ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="card steps-directory">
+              <div class="step-row">
+                <span class="step-index">01</span>
+                <div class="step-content">
+                  <h3>Launch the Bot in Private Chat</h3>
+                  <p>
+                    Open <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);text-decoration:underline;font-weight:700;">t.me/shiplaunchpadbot?start=start</a> and press <code>/start</code> in a private direct message (wallet actions are restricted to DMs for security).
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <span class="step-index">02</span>
+                <div class="step-content">
+                  <h3>Create or Connect a Solana Wallet</h3>
+                  <ul>
+                    <li>Choose <strong>"CREATE NEW WALLET"</strong> to generate a fresh Solana keypair (public address and private key delivered immediately), OR</li>
+                    <li>Choose <strong>"CONNECT OLD WALLET"</strong> to import an existing Solana private key (Base58 string or byte array).</li>
+                    <li>SHIP only debits this wallet when you explicitly trigger a report.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <span class="step-index">03</span>
+                <div class="step-content">
+                  <h3>Fund Your Wallet (Min 0.020 SOL)</h3>
+                  <p>
+                    Copy your Solana wallet address from <code>/wallet</code> and send at least <strong>0.020 SOL</strong> to it. Tap <strong>"YES"</strong> under <strong>"Funded?"</strong> once your balance is at least <strong>0.020 SOL</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <span class="step-index">04</span>
+                <div class="step-content">
+                  <h3>Generate Your Report (SHIP)</h3>
+                  <p>
+                    Tap <strong>"SHIP"</strong> (or <strong>"Generate Meme Report"</strong>). The bot debits <strong>0.015 SOL</strong> on-chain, runs the AI research and on-chain verification pipeline, and delivers your formatted SHIP's Report.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <span class="step-index">05</span>
+                <div class="step-content">
+                  <h3>Review &amp; Deploy (Optional)</h3>
+                  <p>
+                    Inspect the Lore, Evidence links, alternative name suggestions, and Launch Status, or tap <strong>"DEPLOY TO PUMPFUN"</strong> to open Pump.fun prefilled with the report details.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <span class="step-index">06</span>
+                <div class="step-content">
+                  <h3>Manage Your Wallet Anytime (/settings)</h3>
+                  <p>
+                    Export/reveal your private key, refresh your SOL balance, view funding instructions, or delete/reset your account data anytime via <code>/settings</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [4] CLAIM PORTAL SECTION -->
+        <section id="claim" class="section-block">
+          <div class="section-header-split">
+            <div>
+              <div class="section-num-kicker">
+                <span class="chip" data-cat="emerald">03</span>
+                <span>Hamburger Menu → Claim</span>
+              </div>
+              <h2 class="section-heading">SHIP Claim Portal</h2>
+              <p class="section-lead">
+                There is currently no reward-claim smart contract or <code>/claim</code> command active yet. Today, SHIP runs on Solana with direct 0.015 SOL per-report debits.
+              </p>
+            </div>
+            <button type="button" class="btn btn-lg btn-primary press open-claim-modal">
+              Open Claim Portal
+            </button>
+          </div>
+
+          <div class="card claim-single-card">
+            <div class="claim-panel-b">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span class="chip" data-cat="amber">Upcoming / Planned</span>
+                <span class="mono" style="font-size:11px;font-weight:800;opacity:0.75;">REWARDS PORTAL</span>
+              </div>
+
+              <h3 class="claim-title">
+                SHIP CLAIM <span class="mark mark-cyan" style="font-size:0.86em;">COMING SOON</span>
+              </h3>
+
+              <p class="claim-desc">
+                SHIP Claim Portal - Coming Soon. Eligibility and on-chain claim details for rewards will be announced via our official channels. Always verify official announcements before connecting a wallet or signing transactions.
+              </p>
+
+              <div class="claim-subbox">
+                <div class="mono" style="font-size:11px;font-weight:800;margin-bottom:6px;text-transform:uppercase;">Current Codebase State</div>
+                <div>
+                  No reward-claim smart contract or <code>/claim</code> command is active yet. Today, SHIP operates on Solana with direct <strong>0.015 SOL</strong> per-report debits.
+                </div>
+              </div>
+
+              <div class="claim-actions">
+                <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-cyan press">
+                  Verify via @shiplaunchpadbot ↗
+                </a>
+                <button type="button" class="btn btn-secondary press open-claim-modal">
+                  Inspect Claim Status
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [5] TERMS AND CONDITIONS -->
+        <section id="terms" class="section-block">
+          <div class="section-header-split">
+            <div>
+              <div class="section-num-kicker">
+                <span class="chip" data-cat="coral">04</span>
+                <span>Legal &amp; On-Chain Disclosures</span>
+              </div>
+              <h2 class="section-heading">Terms and Conditions</h2>
+              <p class="section-lead">
+                Please review all 7 clauses governing @shiplaunchpadbot, SOL report fees, key management, and third-party deployments.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-secondary press" id="expandAllTermsBtn">Expand All</button>
+              <button type="button" class="btn press" id="collapseAllTermsBtn">Collapse All</button>
+            </div>
+          </div>
+
+          <div class="card terms-list" id="termsAccordion">
+            <div class="term-item" data-open="true">
+              <button type="button" class="term-trigger" aria-expanded="true">
+                <span class="term-trigger-left">
+                  <span class="term-num">01</span>
+                  <span>Informational &amp; Research Tool Only (Not Financial Advice)</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                SHIP (SHIP Meme Intelligence) provides automated trend aggregation, AI-generated narrative and naming suggestions, and public market lookup summaries strictly for informational and creative research purposes. Nothing generated by the website or @shiplaunchpadbot constitutes financial, investment, legal, or trading advice, nor a recommendation to create, buy, or sell any digital asset.
+              </div>
+            </div>
+
+            <div class="term-item" data-open="false">
+              <button type="button" class="term-trigger" aria-expanded="false">
+                <span class="term-trigger-left">
+                  <span class="term-num">02</span>
+                  <span>No Guarantee of Uniqueness, Accuracy, or Market Success</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                Source-backed reports are compiled from third-party public feeds (including GitHub, Reddit, and public media/blogs) and checked against public DEX/token APIs (DexScreener, Jupiter, Pump.fun, Raydium) at the time of generation. Availability status ("Ready to launch.") reflects point-in-time automated checks and does not guarantee trademark clearance, intellectual property rights, on-chain exclusivity, or token performance.
+              </div>
+            </div>
+
+            <div class="term-item" data-open="false">
+              <button type="button" class="term-trigger" aria-expanded="false">
+                <span class="term-trigger-left">
+                  <span class="term-num">03</span>
+                  <span>On-Chain Fees (SOL)</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                SHIP operates on Solana for on-chain workflow execution. Report generation triggers an automated direct debit of 0.015 SOL from your connected in-bot Solana wallet. Once confirmed on-chain, report generation fees are final and non-refundable.
+              </div>
+            </div>
+
+            <div class="term-item" data-open="false">
+              <button type="button" class="term-trigger" aria-expanded="false">
+                <span class="term-trigger-left">
+                  <span class="term-num">04</span>
+                  <span>Wallet Security &amp; Key Responsibility</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                Users are solely responsible for securing and backing up their wallet private keys. SHIP stores encrypted wallet keys to sign user-initiated report debits, and allows you to export your private key or delete/reset your account via /settings. Deleting your account removes stored profile and wallet records - export your private key beforehand if you wish to retain access to remaining funds. Never share your private key publicly or run wallet commands in public group chats.
+              </div>
+            </div>
+
+            <div class="term-item" data-open="false">
+              <button type="button" class="term-trigger" aria-expanded="false">
+                <span class="term-trigger-left">
+                  <span class="term-num">05</span>
+                  <span>Third-Party Platforms &amp; Links</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                Reports and buttons (such as "DEPLOY TO PUMPFUN" and external evidence URLs) link to independent third-party websites and protocols. SHIP does not control, endorse, or assume liability for third-party platforms, smart contracts, token deployments, or external content.
+              </div>
+            </div>
+
+            <div class="term-item" data-open="false">
+              <button type="button" class="term-trigger" aria-expanded="false">
+                <span class="term-trigger-left">
+                  <span class="term-num">06</span>
+                  <span>Acceptable Use &amp; Availability</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                You agree not to abuse, spam, or attempt to disrupt the bot, APIs, or underlying infrastructure. Service availability, supported data sources, pricing, and network configuration may be updated or suspended at any time without prior notice.
+              </div>
+            </div>
+
+            <div class="term-item" data-open="false">
+              <button type="button" class="term-trigger" aria-expanded="false">
+                <span class="term-trigger-left">
+                  <span class="term-num">07</span>
+                  <span>Limitation of Liability</span>
+                </span>
+                <svg class="term-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </button>
+              <div class="term-body">
+                To the maximum extent permitted by applicable law, SHIP and its contributors provide the website and Telegram bot "as is" and "as available," without warranties of any kind, and shall not be liable for any direct, indirect, incidental, or consequential losses arising from token launches, wallet mismanagement, RPC/LLM downtime, or reliance on generated reports.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [6] FOOTER -->
+        <footer class="site-footer">
+          <div class="footer-left">
+            <a href="#overview" class="brand-lockup">
+              <span class="brand-logo-frame" style="width:28px;height:28px;">
+                <img src="./assets/ship-logo.jpg" alt="SHIP logo" />
+              </span>
+              <span class="brand-wordmark-text" style="font-size:16px;">SHIP.</span>
+            </a>
+            <span style="color:var(--ink-2);font-size:13px;">AI-powered 24/7 Meme Intelligence · SOL</span>
+            <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-primary press" style="padding:7px 12px;font-size:12px;">
+              @shiplaunchpadbot ↗
+            </a>
+          </div>
+
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#overview">Overview</a>
+            <a href="#uses">Uses</a>
+            <a href="#how-to-use">How to Use</a>
+            <a href="#commands">Commands</a>
+            <a href="#claim">Claim</a>
+            <a href="#terms">Terms</a>
+          </nav>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       MOBILE STICKY BOTTOM BAR (Jellykit 5-slot Mobile Dock)
+       ==================================================================== -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick actions">
+    <a href="#overview" class="mobile-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>Home</span>
+    </a>
+    <a href="#uses" class="mobile-tab">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <span>Uses</span>
+    </a>
+    <button type="button" class="mobile-tab" id="openSearchMobile" aria-label="Search SHIP">
+      <span class="mobile-tab-center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      </span>
+    </button>
+    <button type="button" class="mobile-tab open-claim-modal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"></path><path d="M2 7h20v5H2z"></path><path d="M12 22V7"></path></svg>
+      <span>Claim</span>
+    </button>
+    <button type="button" class="mobile-tab" id="openHamburgerBottomBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- ====================================================================
+       HAMBURGER MENU DRAWER (Includes Claim Button Context -> Both Options)
+       ==================================================================== -->
+  <dialog class="neo-dialog mobile-drawer" id="hamburgerDialog" aria-label="Navigation and Claim menu">
+    <div style="width:42px;height:4px;border-radius:99px;background:var(--ink-3);margin:10px auto 2px;"></div>
+    <div class="dialog-head">
+      <div class="brand-lockup">
+        <span class="brand-logo-frame" style="width:28px;height:28px;">
+          <img src="./assets/ship-logo.jpg" alt="SHIP logo" />
+        </span>
+        <span class="brand-wordmark-text" style="font-size:15px;">SHIP MENU</span>
+      </div>
+      <button type="button" class="icon-btn" id="closeHamburgerBtn" aria-label="Close menu" style="border:var(--bw) solid var(--ink);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Highlighted Claim Button inside Hamburger Menu -->
+      <div class="card" style="padding:14px;background:color-mix(in srgb, var(--emerald) 14%, var(--surface));">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span class="mono" style="font-size:11px;font-weight:800;text-transform:uppercase;">Claim Portal</span>
+          <span class="chip" data-cat="amber">Coming Soon</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink-2);">
+          <strong>SHIP Claim Portal - Coming Soon.</strong> Eligibility and on-chain claim details for rewards will be announced via official channels.
+        </p>
+        <button type="button" class="btn btn-primary press open-claim-modal" style="width:100%;">
+          Claim
+        </button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+        <a href="#overview" class="card press drawer-nav-link" style="padding:12px;font-weight:800;">Overview</a>
+        <a href="#uses" class="card press drawer-nav-link" style="padding:12px;font-weight:800;">What SHIP Does</a>
+        <a href="#how-to-use" class="card press drawer-nav-link" style="padding:12px;font-weight:800;">How to Use (6 Steps)</a>
+        <a href="#commands" class="card press drawer-nav-link" style="padding:12px;font-weight:800;">Bot Commands</a>
+        <a href="#report-preview" class="card press drawer-nav-link" style="padding:12px;font-weight:800;">Sample Report</a>
+        <a href="#terms" class="card press drawer-nav-link" style="padding:12px;font-weight:800;">Terms &amp; Conditions</a>
+      </div>
+
+      <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary press" style="width:100%;">
+        Open @shiplaunchpadbot in Telegram ↗
+      </a>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       CLAIM MODAL
+       ==================================================================== -->
+  <dialog class="neo-dialog" id="claimDialog" aria-label="SHIP Claim Portal">
+    <div class="dialog-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="chip" data-cat="emerald">CLAIM</span>
+        <strong style="font-size:15px;">SHIP Claim Portal</strong>
+      </div>
+      <button type="button" class="icon-btn" id="closeClaimBtn" aria-label="Close claim dialog" style="border:var(--bw) solid var(--ink);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="card card-ink" style="padding:18px;">
+        <span class="chip" data-cat="amber" style="margin-bottom:10px;">Upcoming / Planned</span>
+        <h3 style="margin:0 0 8px;font-size:20px;font-weight:900;">SHIP Claim Portal - Coming Soon</h3>
+        <p style="margin:0 0 14px;opacity:0.88;line-height:1.55;">
+          SHIP Claim Portal - Coming Soon. Eligibility and on-chain claim details for rewards will be announced via our official channels. Always verify official announcements before connecting a wallet or signing transactions.
+        </p>
+        <div style="padding:12px;border-radius:var(--r);border:1.5px solid rgba(255,255,255,0.22);font-size:12.5px;margin-bottom:14px;">
+          Note: There is currently no reward-claim smart contract or <code>/claim</code> command active yet. Today, SHIP runs on Solana with 0.015 SOL per-report direct debits.
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://t.me/shiplaunchpadbot?start=start" target="_blank" rel="noopener noreferrer" class="btn btn-cyan press">Open @shiplaunchpadbot ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ====================================================================
+       CTRL+K SEARCH MODAL (Jellykit Command Palette)
+       ==================================================================== -->
+  <dialog class="neo-dialog" id="searchDialog" aria-label="Search SHIP commands and sections">
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search commands (/wallet, /settings), SOL funding, on-chain checks, or terms..." autocomplete="off" />
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox"></div>
+    <div style="padding:10px 16px;border-top:var(--bw) solid var(--ink);display:flex;align-items:center;justify-content:space-between;background:var(--paper-2);font-family:var(--font-mono);font-size:11px;color:var(--ink-3);">
+      <span>Enter to jump · Click to open</span>
+      <span>@shiplaunchpadbot · SOL</span>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
