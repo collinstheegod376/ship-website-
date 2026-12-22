@@ -18,7 +18,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Theme Toggle (Dark default matched to green logo; Light matched to wordmark)
+     Theme Toggle (Light default; Dark matched to green logo)
      ------------------------------------------------------------------------ */
   const heroWordmarkImg = document.getElementById("heroWordmarkImg");
 
@@ -42,10 +42,10 @@
       return null;
     }
   })();
-  applyTheme(savedTheme === "light" ? "light" : "dark");
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
 
   function toggleTheme() {
-    const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
     const next = current === "dark" ? "light" : "dark";
     applyTheme(next);
     showToast(`Switched to ${next} theme`);
